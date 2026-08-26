@@ -6,7 +6,7 @@ const GITHUB_BRANCH = "main";
 
 // Password is stored as a hash, not plain text, so it isn't obvious in the file.
 // Default password is: br19admin123  (change it -- see AdminSetup.txt)
-const PASSWORD_HASH = "cd0d5e54ef11c3525e3f0327f408b750dae4c1e926a2f3abe219ac4cc565e51";
+const PASSWORD_HASH = "03d786374997b10fe96e0675bcced8f6f776f244e56d4d4bc198ccc7538d0cc7";
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
