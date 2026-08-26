@@ -47,7 +47,7 @@
   <span class="section-eyebrow">What We Serve</span>
   <h2>Our Menu</h2>
   <hr class="section-divider">
-  <p class="menu-note">Tap "Order" next to any item — it opens WhatsApp with your order ready to send!</p>
+  <p class="menu-note">Tap "Order" next to any item — first time, we'll ask your name, phone and address once, then every order is one tap. <a href="#" onclick="openCustomerModal(); return false;" class="edit-details-link">Change my delivery details</a></p>
   <div id="menu-container"></div>
 </section>
 
@@ -86,8 +86,51 @@
 
 <footer>
   <p>&copy; 2026 BR 19 Restaurant &middot; <span>Naya Bazar, Saharsa</span></p>
+  <p><a href="admin.html" class="owner-link">🔑 Owner Login</a></p>
 </footer>
 
+<!-- Customer delivery-details modal -->
+<div id="customerModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>Welcome to BR 19! 👋</h3>
+    <p class="modal-hint">Share your details once — we'll use them to send your orders straight to us on WhatsApp, no retyping needed.</p>
+    <input type="text" id="custName" placeholder="Your Name" class="modal-input">
+    <input type="tel" id="custPhone" placeholder="Phone Number" class="modal-input">
+    <textarea id="custAddress" placeholder="Delivery Address (house no, street, landmark)" class="modal-input modal-textarea"></textarea>
+    <p id="customerFormError" class="modal-error"></p>
+    <div class="modal-btn-row">
+      <button onclick="closeCustomerModal()" class="modal-btn modal-btn-cancel">Skip for now</button>
+      <button onclick="submitCustomerInfo()" class="modal-btn modal-btn-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order review popup (quantity + confirm + location) -->
+<div id="orderReviewModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>Confirm Your Order</h3>
+    <div class="review-item">
+      <span id="reviewDishName" class="review-name"></span>
+      <span id="reviewDishPrice" class="review-price"></span>
+    </div>
+    <div class="qty-row">
+      <span>Quantity</span>
+      <div class="qty-stepper">
+        <button onclick="changeReviewQty(-1)" class="qty-btn">−</button>
+        <span id="reviewQty">1</span>
+        <button onclick="changeReviewQty(1)" class="qty-btn">+</button>
+      </div>
+    </div>
+    <p class="modal-hint">We'll ask to share your live location so the restaurant knows exactly where to deliver — you can allow or skip it.</p>
+    <p id="locationNote" class="modal-hint location-note"></p>
+    <div class="modal-btn-row">
+      <button onclick="closeOrderReviewModal()" class="modal-btn modal-btn-cancel">Cancel</button>
+      <button onclick="confirmOrderAndSend()" class="modal-btn modal-btn-save">Confirm Order</button>
+    </div>
+  </div>
+</div>
+
 <script src="menu.js"></script>
+<script src="customer.js"></script>
 </body>
 </html>

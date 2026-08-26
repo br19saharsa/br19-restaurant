@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Panel - BR 19 Restaurant</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<header>
+  <nav>
+    <h1 class="logo">BR 19 <span>Owner Panel</span></h1>
+    <ul class="nav-links">
+      <li><a href="index.html">← Back to Website</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="admin-wrap">
+
+  <!-- LOCKED VIEW -->
+  <div id="lockScreen" class="admin-card">
+    <h2>Owner Login</h2>
+    <p class="admin-hint">Enter the password to add or change photos.</p>
+    <input type="password" id="passwordInput" placeholder="Password" class="admin-input">
+    <button onclick="tryLogin()" class="admin-btn">Unlock</button>
+    <p id="loginError" class="admin-error"></p>
+  </div>
+
+  <!-- UNLOCKED VIEW -->
+  <div id="panel" class="admin-card" style="display:none;">
+    <h2>Welcome 👋</h2>
+    <p class="admin-hint">Add or replace a photo below. It will be saved to the live website automatically.</p>
+
+    <div id="tokenSetup">
+      <h3>One-time setup</h3>
+      <p class="admin-hint">Paste your GitHub key here (only needed once on this phone).</p>
+      <input type="password" id="tokenInput" placeholder="GitHub key" class="admin-input">
+      <button onclick="saveToken()" class="admin-btn">Save Key</button>
+      <p class="admin-hint small">Don't have a key yet? Ask the person who set up this website — see AdminSetup.txt.</p>
+    </div>
+
+    <div id="uploadSection" style="display:none;">
+      <hr class="section-divider">
+      <h3>Add a Dish Photo</h3>
+      <p class="admin-hint">Pick the dish, then choose a photo from your phone.</p>
+      <select id="dishSelect" class="admin-input"></select>
+      <input type="file" id="dishPhoto" accept="image/*" class="admin-input">
+      <button onclick="uploadDishPhoto()" class="admin-btn">Upload Dish Photo</button>
+      <p id="dishStatus" class="admin-status"></p>
+
+      <hr class="section-divider">
+      <h3>Add a Gallery Photo</h3>
+      <p class="admin-hint">This adds a new photo to the Gallery section (restaurant, interior, etc).</p>
+      <input type="file" id="galleryPhoto" accept="image/*" class="admin-input">
+      <button onclick="uploadGalleryPhoto()" class="admin-btn">Upload Gallery Photo</button>
+      <p id="galleryStatus" class="admin-status"></p>
+
+      <hr class="section-divider">
+      <h3>Dish Availability</h3>
+      <p class="admin-hint">Ran out of a dish today? Mark it "Sold Out" — it will show greyed out on the website and people won't be able to order it. Mark it "Available" again anytime.</p>
+      <select id="availDishSelect" class="admin-input"></select>
+      <div class="admin-btn-row">
+        <button onclick="setAvailability(true)" class="admin-btn admin-btn-available">✅ Available</button>
+        <button onclick="setAvailability(false)" class="admin-btn admin-btn-soldout">🚫 Sold Out</button>
+      </div>
+      <p id="availStatus" class="admin-status"></p>
+
+      <hr class="section-divider">
+      <h3>Change a Dish Price</h3>
+      <p class="admin-hint">Pick a dish, enter the new price, and save. It updates on the live website right away.</p>
+      <select id="priceDishSelect" class="admin-input" onchange="prefillCurrentPrice()"></select>
+      <input type="text" id="newPriceInput" placeholder="New price (e.g. 250 or 199/349)" class="admin-input">
+      <button onclick="updatePrice()" class="admin-btn">Update Price</button>
+      <p id="priceStatus" class="admin-status"></p>
+
+      <hr class="section-divider">
+      <button onclick="forgetKey()" class="admin-btn admin-btn-secondary">Remove Saved Key from This Phone</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 BR 19 Restaurant &middot; Owner Panel</p>
+</footer>
+
+<script src="menu.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
